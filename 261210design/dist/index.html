@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171512">
+  <meta name="description" content="구형 보드를 재활용합니다. 전자폐기물에서 다시 꺼낸 보드로 음성 인식 비서를 설계합니다.">
+  <meta property="og:title" content="구형 보드를 재활용합니다">
+  <meta property="og:description" content="낮은 사양에서도 작동하는 음성 인식 비서를 설계합니다.">
+  <meta property="og:image" content="https://jangwang.qoahtl44.chatgpt.site/assets/used-board.webp">
+  <title>구형 보드를 재활용합니다</title>
+  <link rel="icon" href="./assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./foreword.css">
+  <noscript><style>
+    .native-page { max-width: none; padding-inline: max(6vw,24px); background-size: cover; background-position: center; }
+    #thought-1 > article { background-image: linear-gradient(90deg,#101b13ed,#101b134d),url("./assets/used-board-small.webp"); }
+    #thought-2 > article { background-image: linear-gradient(90deg,#0b110de6,#0b110d5e),url("./assets/discarded-small.webp"); }
+    #thought-3 > article { background-image: linear-gradient(90deg,#0b110deb,#0b110d52),url("./assets/runoff-small.webp"); }
+    #thought-4 > article { background-image: linear-gradient(90deg,#161811ed,#1618115c),url("./assets/collection-small.webp"); }
+    #thought-5 > article { background-image: linear-gradient(90deg,#171a15ed,#171a1566),url("./assets/jangwang-inside-small.webp"); }
+    #thought-6 > article { background-image: linear-gradient(90deg,#161812ed,#16181252),url("./assets/jangwang-hero-small.webp"); }
+  </style></noscript>
+  <script src="./entrance.js" defer></script>
+  <script src="./board-motion.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header id="entry-header">
+    <a class="entry-brand" href="#foreword" aria-label="서문 처음으로"><i aria-hidden="true"></i></a>
+    <div class="chapter-readout"><span class="readout-rule" aria-hidden="true"><i></i></span><span id="chapter-count" aria-label="진행 순서">01 / 06</span></div>
+  </header>
+  <section id="foreword" class="foreword" data-beat="0" aria-label="구형 보드를 재활용하는 이유">
+    <div id="journey-stage">
+      <section class="beat title-beat is-active" data-beat-panel="0" aria-labelledby="journey-title">
+        <div class="cover-board"><img id="intro-image" src="./assets/salvaged-board-small.webp" srcset="./assets/salvaged-board-small.webp 460w, ./assets/salvaged-board.webp 850w" sizes="(max-width: 700px) 95vw, 56vw" width="850" height="537" fetchpriority="high" alt="단자와 칩이 남아 있는 구형 보드 한 장"></div>
+        <h1 class="poster-copy" id="journey-title">구형 보드를 <br>재활용합니다</h1>
+      </section>
+      <section class="beat waste-beat" data-beat-panel="1" aria-labelledby="waste-title">
+        <div class="full-still"><img data-art="discarded" alt="오래된 컴퓨터와 모니터가 겹겹이 쌓인 모습"></div>
+        <div class="waste-stat">
+          <h2 class="poster-copy" id="waste-title"><span>2025년, 세계가 버린 전자제품</span> <strong>약 6,900만 톤</strong></h2>
+          <a class="stat-source" href="https://unstats.un.org/sdgs/files/report/2026/E_2026_73_Statistical_Annex_I_and_II.pdf#page=180" target="_blank" rel="noopener">출처 · 유엔 SDG 통계 부록(2026), 180쪽</a>
+        </div>
+      </section>
+      <section class="beat soil-beat" data-beat-panel="2" data-detail-label="오염 자료" aria-labelledby="soil-title">
+        <div class="full-still"><img data-art="runoff" alt="흙에 놓인 회로 기판 곁으로 흐르는 빗물"></div>
+        <h2 class="poster-copy" id="soil-title">잘못 버린 기기의 납은 <br>흙과 물에 남습니다.</h2>
+      </section>
+      <section class="beat archive-beat" data-beat-panel="3" aria-labelledby="archive-title">
+        <div class="tray-shot" aria-hidden="true">
+          <img class="tray-photo" data-art="collection" width="1400" height="788" alt="">
+          <img class="clean-tray" alt="">
+          <i id="board-origin"></i>
+        </div>
+        <h2 class="poster-copy" id="archive-title">보드 한 장을 다시 쓰면, <br>한 장 덜 버립니다.</h2>
+      </section>
+      <section class="beat board-beat" data-beat-panel="4" data-detail-label="안쪽 구조 보기" aria-labelledby="salvage-title">
+        <div id="board-inspect" aria-hidden="true"><img class="fallback-board" data-art="board" alt=""></div>
+        <h2 class="poster-copy" id="salvage-title">오래된 보드에 <br>마이크와 스피커를 더합니다.</h2>
+      </section>
+      <section class="beat last-beat" data-beat-panel="5" aria-labelledby="last-title">
+        <div class="end-room"><img data-art="night" alt="책상 조명 아래, 주황색 스위치가 달린 반구형 음성 비서"></div>
+        <h2 class="poster-copy" id="last-title">낮은 사양에서도 작동하는 <br>음성 인식 비서를 설계합니다.</h2>
+      </section>
+      <div class="housing-layer" aria-hidden="true">
+        <div class="housing-shot">
+          <img data-housing width="640" height="477" alt="">
+          <i id="board-socket"></i>
+        </div>
+      </div>
+      <div id="travel-board" aria-hidden="true"><img width="850" height="537" alt=""></div>
+      <p id="intro-loading" class="image-status" role="status"></p>
+      <nav class="tour-controls" aria-label="서문 장면 탐색">
+        <button id="journey-prev" class="step-button" type="button" aria-label="이전 장면">이전</button>
+        <button id="tour-detail" class="center-action" type="button" aria-haspopup="dialog" aria-controls="tour-note" hidden><span data-detail-text></span><i aria-hidden="true">+</i></button>
+        <button id="buy-tour" class="center-action" type="button" aria-haspopup="dialog" aria-controls="purchase" hidden>사러가기</button>
+        <button id="journey-next" class="step-button" type="button" aria-label="다음 장면"><span class="next-intro">스크롤로 읽기</span><span class="next-chapter">다음</span></button>
+        <button id="enter-tour" class="step-button" type="button" hidden>제품 둘러보기</button>
+      </nav>
+    </div>
+    <div id="journey-runway" aria-hidden="true" hidden></div>
+    <dialog id="tour-note" aria-labelledby="tour-note-title" aria-describedby="tour-note-body">
+      <form method="dialog"><button autofocus aria-label="상세 설명 닫기">닫기</button></form>
+      <div class="note-image"><img id="tour-note-image" alt=""></div>
+      <div class="note-copy"><h2 id="tour-note-title"></h2><p id="tour-note-body"></p><a id="tour-note-source" target="_blank" rel="noopener" hidden>원문 보기</a></div>
+    </dialog>
+    <div class="native-foreword">
+      <div class="native-step" id="thought-1"><article class="native-page"><h2>구형 보드를 재활용합니다</h2>
+        <label><input type="checkbox" id="native-1"> 다음 장면 보기</label>
+      </article>
+      <div class="native-step" id="thought-2"><article class="native-page"><h2>2025년, 세계가 버린 전자제품 약 6,900만 톤</h2>
+        <a class="stat-source" href="https://unstats.un.org/sdgs/files/report/2026/E_2026_73_Statistical_Annex_I_and_II.pdf#page=180" target="_blank" rel="noopener">출처 · 유엔 SDG 통계 부록(2026), 180쪽</a>
+        <label><input type="checkbox" id="native-2"> 다음 장면 보기</label>
+      </article>
+      <div class="native-step" id="thought-3"><article class="native-page"><h2>잘못 버린 기기의 납은 흙과 물에 남습니다.</h2>
+        <label><input type="checkbox" id="native-3"> 다음 장면 보기</label>
+      </article>
+      <div class="native-step" id="thought-4"><article class="native-page"><h2>보드 한 장을 다시 쓰면, 한 장 덜 버립니다.</h2>
+        <label><input type="checkbox" id="native-4"> 다음 장면 보기</label>
+      </article>
+      <div class="native-step" id="thought-5"><article class="native-page"><h2>오래된 보드에 마이크와 스피커를 더합니다.</h2>
+        <label><input type="checkbox" id="native-5"> 다음 장면 보기</label>
+      </article>
+      <div class="native-step" id="thought-6"><article class="native-page"><h2>낮은 사양에서도 작동하는 음성 인식 비서를 설계합니다.</h2><details class="native-sale"><summary>사러가기</summary><p>현재 주문을 받고 있지 않습니다.</p></details>
+        <label><input type="checkbox" id="native-6"> 제품 둘러보기</label>
+      </article>
+      <details id="experience" open><summary id="enter-product">제품 둘러보기</summary>
+  <div id="site-content">
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <header class="topbar">
+      <div class="wrap topbar__inner">
+        <a class="wordmark" href="#top" aria-label="잔광 처음으로">잔광</a>
+        <nav class="topbar__links" aria-label="주요 메뉴">
+          <a href="#why">이야기</a>
+          <a href="#product">제품</a>
+        </nav>
+        <button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="chapter-menu" hidden>
+          <span>목차</span><i aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="reading-progress" aria-hidden="true"><span></span></div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="scene hero" id="top" data-scene data-label="잔광" aria-labelledby="hero-title">
+        <picture class="hero__scene">
+          <img id="hero-image" src="./assets/jangwang-hero.webp"
+            srcset="./assets/jangwang-hero-small.webp 780w, ./assets/jangwang-hero.webp 1448w"
+            sizes="(max-width: 780px) 100vw, 72vw" width="1448" height="1086" loading="lazy"
+            alt="스탠드 불빛 아래 놓인 반구형 잔광. 앞면에 주황색 음소거 스위치가 있다.">
+        </picture>
+        <p id="loading-status" class="image-status" role="status"></p>
+        <div class="wrap hero__inner">
+          <div class="hero__content">
+            <p class="tag hero__tag">잔광 <span>책상 위 작은 AI 비서</span></p>
+            <h1 id="hero-title" aria-label="덜 버리고, 다시 쓰는 AI.">
+              <span class="hero__line" data-depth aria-hidden="true">덜 버리고,</span>
+              <span class="hero__line hero__line--warm" data-depth aria-hidden="true">다시 쓰는 AI.</span>
+            </h1>
+            <p class="hero__summary">오래된 라즈베리파이에<br class="mobile-break"> 매일 쓸 일을 맡깁니다.</p>
+            <div class="actions">
+              <a class="button button--solid" href="#why">이야기 보기</a>
+              <button class="button button--outline" data-buy type="button">구매하기</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene manifesto" id="why" data-scene data-label="시작한 질문" aria-labelledby="why-title">
+        <div class="wrap frame manifesto__inner">
+          <p class="tag">잔광을 시작한 질문</p>
+          <h2 id="why-title">새 일을 맡길 때마다<br>새 기기가 필요할까?</h2>
+          <div class="manifesto__reading">
+            <p>메모 한 줄을 남기거나 5분을 재는 일. 그런 작은 일에도 꼭 최근에 만든 기기가 필요한 건 아닙니다.</p>
+            <p>서랍에 넣어 둔 라즈베리파이에서 시작한 이유입니다. 버리기 전에, 그 안에 아직 남아 있는 능력부터 봤습니다.</p>
+          </div>
+          <a class="text-link" href="#reuse">서랍 속 보드 보기</a>
+        </div>
+        <div class="manifesto__light" aria-hidden="true"></div>
+      </section>
+
+      <section class="scene material" id="reuse" data-scene data-label="남아 있는 능력" aria-labelledby="reuse-title">
+        <div class="wrap frame split">
+          <div class="split__copy">
+            <p class="tag">남아 있는 능력</p>
+            <h2 id="reuse-title">오래됐어도,<br>연결은 남아 있다.</h2>
+            <p>네트워크에 연결할 수 있는 중고 라즈베리파이라면 작은 요청을 주고받는 일부터 시작할 수 있습니다. 잔광에서 이 보드는 책상 위 음성 비서의 바탕이 됩니다.</p>
+            <a class="text-link" href="#design">안쪽 구조 보기</a>
+          </div>
+          <figure class="still still--board">
+            <img src="./assets/used-board.webp" width="1120" height="747" loading="lazy" decoding="async"
+              alt="사용 흔적이 남은 녹색 라즈베리파이 보드와 연결 단자">
+            <figcaption>재사용할 라즈베리파이 보드의 모습</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="scene design" id="design" data-scene data-label="필요한 만큼의 설계" aria-labelledby="design-title">
+        <div class="wrap frame split split--reverse">
+          <div class="split__copy">
+            <p class="tag">필요한 만큼의 설계</p>
+            <h2 id="design-title">보드는 남기고,<br>듣고 말할 수 있게.</h2>
+            <p>목소리를 받을 마이크와 답을 전할 스피커를 더합니다. 다음에 손볼 때도 보드를 꺼낼 수 있도록 바깥 폼과 안쪽 메시 덮개를 분리하는 구조로 설계했습니다.</p>
+            <details class="disclosure">
+              <summary>구성 살펴보기</summary>
+              <dl>
+                <div><dt>중고 보드</dt><dd>네트워크에 연결할 수 있는 라즈베리파이</dd></div>
+                <div><dt>음성 입출력</dt><dd>마이크, 스피커, 물리 음소거 스위치</dd></div>
+                <div><dt>정비 구조</dt><dd>분리형 폼과 메시 덮개, 하부 보드 트레이</dd></div>
+              </dl>
+            </details>
+          </div>
+          <figure class="still still--inside">
+            <img src="./assets/jangwang-inside.webp" width="1004" height="748" loading="lazy" decoding="async"
+              alt="손이 메시 덮개를 들어 올리자 아래에 있는 라즈베리파이 보드가 보인다.">
+            <figcaption>덮개를 열면 보드에 손이 닿습니다.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="scene everyday" id="night" data-scene data-label="어느 밤의 메모" aria-labelledby="night-title">
+        <div class="wrap frame night">
+          <div class="night__lead">
+            <p class="tag">어느 밤의 메모</p>
+            <h2 id="night-title">화면을 켜지 않고<br>한 줄을 남기는 밤.</h2>
+          </div>
+          <div class="night__story">
+            <figure class="still still--switch">
+              <picture>
+                <source media="(max-width: 600px)" srcset="./assets/jangwang-switch-small.webp" width="438" height="296">
+                <img src="./assets/jangwang-switch.webp" width="980" height="334" loading="lazy" decoding="async"
+                  alt="손가락이 책상 위 잔광의 물리 음소거 스위치에 닿는다.">
+              </picture>
+              <figcaption>주황색 눈금이 보이면 마이크가 꺼진 상태입니다.</figcaption>
+            </figure>
+            <blockquote>“내일 아침에 할 일 메모해 줘.”</blockquote>
+            <p>조용히 남기고 싶은 생각이 떠오르면 스위치를 밀어 한마디를 건넵니다. 다 말한 뒤에는 손끝으로 다시 마이크를 끕니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene product" id="product" data-scene data-label="잔광 제품과 영상" aria-labelledby="product-title">
+        <div class="wrap frame product__grid">
+          <div class="split__copy product__copy">
+            <p class="tag">제품</p>
+            <h2 id="product-title">탁상형 음성 비서</h2>
+            <p>한때 쓰던 보드가 다시 책상에 올라옵니다. 그 사이의 변화를 짧은 제품 영상으로 볼 수 있습니다.</p>
+            <button class="button button--solid" data-buy type="button">구매하기</button>
+          </div>
+          <figure class="film" id="film">
+            <div class="film__player">
+              <video id="product-film" controls playsinline preload="none" data-poster="./assets/jangwang-hero-small.webp"
+                aria-label="잔광 제품 영상" aria-describedby="film-description">
+                <source src="./assets/jangwang-film.mp4" type="video/mp4">
+                <p><a href="./assets/jangwang-film.mp4">제품 영상 파일 열기</a></p>
+              </video>
+              <button class="film__play" type="button" aria-label="제품 영상 재생" hidden>
+                <span class="play-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+            <figcaption id="film-description">중고 보드에서 책상 위 비서로 <span>11초</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="scene function" id="uses" data-scene data-label="작은 일을 맡기는 법" aria-labelledby="use-title">
+        <div class="wrap frame function__inner">
+          <p class="tag">사용 예시</p>
+          <h2 id="use-title">매일의 작은 일을<br>하나씩 맡깁니다.</h2>
+          <dl class="use-list">
+            <div><dt>음성 메모</dt><dd>“내일 아침에 할 일 메모해 줘.”</dd></div>
+            <div><dt>타이머</dt><dd>“5분 타이머 맞춰 줘.”</dd></div>
+            <div><dt>짧은 질문</dt><dd>“한 컵은 몇 밀리리터야?”</dd></div>
+          </dl>
+          <p class="function__status">잔광은 개발 중입니다.</p>
+        </div>
+      </section>
+
+      <section class="scene conclusion" id="outlook" data-scene data-label="다시 쓰는 일상" aria-labelledby="outlook-title">
+        <div class="wrap frame conclusion__inner">
+          <p class="tag">잔광이 바라는 변화</p>
+          <h2 id="outlook-title">물건에 시간이 더 남았다면,<br>그 시간도 써볼 수 있게.</h2>
+          <p>재사용이 좋은 일이라는 걸 알아도, 손이 가지 않으면 물건은 서랍에 남습니다. 잔광은 쓰던 기기에 매일 맡길 일을 주고 싶었습니다.</p>
+          <p>이미 있는 기기에 새 일을 주는 선택이 쉬워지면, 쓰레기는 줄고 재사용은 늘어납니다. 그 선택이 일상에서 자연스러운 사회를 바랐습니다.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <a class="wordmark" href="#top" aria-label="잔광 처음으로">잔광</a>
+        <a class="footer__top" data-reread href="#foreword">서문 다시 읽기</a>
+        <a class="footer__top" href="#top">맨 위로</a>
+      </div>
+    </footer>
+
+    <aside class="scene-controls" aria-label="장면 탐색" hidden>
+      <a class="scene-controls__previous" href="#top" aria-label="이전 장면">이전</a>
+      <span class="scene-controls__label" aria-hidden="true"></span>
+      <a class="scene-controls__next" href="#why" aria-label="다음 장면">다음</a>
+    </aside>
+
+    <dialog class="chapter-menu" id="chapter-menu" aria-labelledby="chapter-title">
+      <div class="chapter-menu__top">
+        <h2 id="chapter-title">잔광 이야기</h2>
+        <form method="dialog"><button type="submit" class="button button--outline" autofocus>닫기</button></form>
+      </div>
+      <nav aria-label="장면 목차">
+        <a href="#top">잔광</a>
+        <a href="#why">시작한 질문</a>
+        <a href="#reuse">남아 있는 능력</a>
+        <a href="#design">필요한 만큼의 설계</a>
+        <a href="#night">어느 밤의 메모</a>
+        <a href="#product">잔광 제품과 영상</a>
+        <a href="#uses">작은 일을 맡기는 법</a>
+        <a href="#outlook">다시 쓰는 일상</a>
+      </nav>
+    </dialog>
+
+    <dialog class="purchase" id="purchase" aria-labelledby="purchase-title" aria-describedby="purchase-description">
+      <form method="dialog">
+        <p class="tag">잔광</p>
+        <h2 id="purchase-title">구매하기</h2>
+        <p id="purchase-description">현재 주문을 받고 있지 않습니다.</p>
+        <button class="button button--solid" type="submit" autofocus>닫기</button>
+      </form>
+    </dialog>
+  </div>
+
+      </details>
+      </div>
+      </div>
+      </div>
+      </div>
+      </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
