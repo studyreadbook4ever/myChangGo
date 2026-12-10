@@ -1,5 +1,12 @@
-const pendingStatus = new WeakMap();
-function indicateImageLoad(image, status, message = "첫 장면을 불러오는 중입니다.") {
+// These controls are part of the static HTML contract.
+function element<T extends HTMLElement = HTMLElement>(selector: string, parent: ParentNode = document): T {
+  const match = parent.querySelector<T>(selector);
+  if (!match) throw new Error("Missing element: " + selector);
+  return match;
+}
+
+const pendingStatus = new WeakMap<HTMLElement, () => void>();
+function indicateImageLoad(image: HTMLImageElement, status: HTMLElement, message = "첫 장면을 불러오는 중입니다.") {
   pendingStatus.get(status)?.();
   const timer = setTimeout(() => { status.textContent = message; }, 350);
   const clear = () => {
@@ -19,7 +26,7 @@ function indicateImageLoad(image, status, message = "첫 장면을 불러오는 
   }
 }
 
-const journey = document.querySelector("#foreword");
+const journey = element("#foreword");
 const art = {
   discarded: "discarded-small.webp",
   runoff: "runoff-small.webp",
@@ -29,8 +36,13 @@ const art = {
   night: "jangwang-hero-small.webp"
 };
 
-function setArt(image, key) {
-  if (!image || !art[key]) return;
+type ArtKey = keyof typeof art;
+function isArtKey(key: string | undefined): key is ArtKey {
+  return key !== undefined && Object.prototype.hasOwnProperty.call(art, key);
+}
+
+function setArt(image: HTMLImageElement | null, key: ArtKey) {
+  if (!image) return;
   const small = window.innerWidth <= 760 || navigator.connection?.saveData;
   const file = small ? art[key] : art[key].replace("-small.webp", ".webp");
   const path = "./assets/" + file;
@@ -38,14 +50,22 @@ function setArt(image, key) {
 }
 
 function initializeTourArt() {
-  const count = document.querySelector("#chapter-count");
-  const loading = document.querySelector("#intro-loading");
-  const cover = document.querySelector("#intro-image");
-  const panels = [...document.querySelectorAll("[data-beat-panel]")];
-  const dialog = document.querySelector("#tour-note");
-  const noteImage = document.querySelector("#tour-note-image");
-  const source = document.querySelector("#tour-note-source");
-  const notes = {
+  const count = element("#chapter-count");
+  const loading = element("#intro-loading");
+  const cover = element<HTMLImageElement>("#intro-image");
+  const panels = [...document.querySelectorAll<HTMLElement>("[data-beat-panel]")];
+  const dialog = element<HTMLDialogElement>("#tour-note");
+  const noteImage = element<HTMLImageElement>("#tour-note-image");
+  const source = element<HTMLAnchorElement>("#tour-note-source");
+  type Note = {
+    title: string;
+    body: string;
+    source?: string;
+    link?: string;
+    image?: ArtKey;
+    alt?: string;
+  };
+  const notes: Partial<Record<ArtKey, Note>> = {
     runoff: {
       title: "흙과 물에 남는 납",
       body: "세계보건기구는 전자폐기물을 부적절하게 버리거나 처리하면 납 같은 유해물질이 토양과 물을 오염시킬 수 있다고 설명합니다.",
@@ -60,13 +80,13 @@ function initializeTourArt() {
     }
   };
   let beat = -1;
-  function prepare(index) {
-    const image = panels[index]?.querySelector("[data-art]");
-    if (image) setArt(image, image.dataset.art);
-    if (index === panels.length - 2) setArt(document.querySelector("[data-housing]"), "inside");
+  function prepare(index: number) {
+    const image = panels[index]?.querySelector<HTMLImageElement>("[data-art]");
+    if (image && isArtKey(image.dataset.art)) setArt(image, image.dataset.art);
+    if (index === panels.length - 2) setArt(document.querySelector<HTMLImageElement>("[data-housing]"), "inside");
     return image;
   }
-  function change(index) {
+  function change(index: number) {
     if (index === beat) return;
     beat = index;
     count.textContent = String(index + 1).padStart(2, "0") + " / " + String(panels.length).padStart(2, "0");
@@ -75,25 +95,26 @@ function initializeTourArt() {
     if (image) indicateImageLoad(image, loading, index ? "다음 장면을 불러오는 중입니다." : "첫 장면을 불러오는 중입니다.");
     if (index && !navigator.connection?.saveData) prepare(index + 1);
   }
-  function onBeat(event) { change(event.detail.index); }
+  function onBeat(event: WindowEventMap["journey-beat"]) { change(event.detail.index); }
   function warmNext() {
     if (beat === 0 && !navigator.connection?.saveData) prepare(1);
   }
   window.addEventListener("scroll", warmNext, { passive: true, once: true });
   window.addEventListener("journey-beat", onBeat);
   change(Number(journey.dataset.beat || 0));
-  document.querySelector("#tour-detail").addEventListener("click", () => {
-    const photo = panels[beat]?.querySelector("[data-art]");
-    const note = notes[photo?.dataset.art];
+  element("#tour-detail").addEventListener("click", () => {
+    const photo = panels[beat]?.querySelector<HTMLImageElement>("[data-art]");
+    if (!photo || !isArtKey(photo.dataset.art)) return;
+    const note = notes[photo.dataset.art];
     if (!note) return;
-    document.querySelector("#tour-note-title").textContent = note.title;
-    document.querySelector("#tour-note-body").textContent = note.body;
+    element("#tour-note-title").textContent = note.title;
+    element("#tour-note-body").textContent = note.body;
     setArt(noteImage, note.image || photo.dataset.art);
     noteImage.alt = note.alt || photo.alt;
     source.hidden = !note.link;
     if (note.link) {
       source.href = note.link;
-      source.textContent = note.source;
+      source.textContent = note.source ?? note.link;
     } else source.removeAttribute("href");
     if (!dialog.open) dialog.showModal();
   });
@@ -111,12 +132,12 @@ function initializeTourArt() {
 if (document.documentElement.classList.contains("cinema-ready") && !document.documentElement.classList.contains("entered")) initializeTourArt();
 
 function prepareProductMedia() {
-  const hero = document.querySelector("#hero-image");
+  const hero = element<HTMLImageElement>("#hero-image");
   hero.loading = "eager";
   hero.fetchPriority = "high";
-  indicateImageLoad(hero, document.querySelector("#loading-status"));
-  const video = document.querySelector("#product-film");
-  const setPoster = () => { video.poster = video.dataset.poster; };
+  indicateImageLoad(hero, element("#loading-status"));
+  const video = element<HTMLVideoElement>("#product-film");
+  const setPoster = () => { if (video.dataset.poster) video.poster = video.dataset.poster; };
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) {
@@ -131,16 +152,16 @@ function prepareProductMedia() {
 function startProduct() {
   prepareProductMedia();
   if (navigator.connection?.saveData) document.documentElement.classList.add("quiet");
-  const main = document.querySelector("#main");
-  const chapterMenu = document.querySelector("#chapter-menu");
-  const menuButton = document.querySelector(".menu-button");
+  const main = element("#main");
+  const chapterMenu = element<HTMLDialogElement>("#chapter-menu");
+  const menuButton = element<HTMLButtonElement>(".menu-button");
   const menuLinks = [...chapterMenu.querySelectorAll("nav a")];
-  const scenes = [...main.querySelectorAll("[data-scene]")];
-  const arrows = document.querySelector(".scene-controls");
-  const previous = arrows.querySelector(".scene-controls__previous");
-  const next = arrows.querySelector(".scene-controls__next");
-  const label = arrows.querySelector(".scene-controls__label");
-  const reading = document.querySelector(".reading-progress span");
+  const scenes = [...main.querySelectorAll<HTMLElement>("[data-scene]")];
+  const arrows = element(".scene-controls");
+  const previous = element<HTMLAnchorElement>(".scene-controls__previous", arrows);
+  const next = element<HTMLAnchorElement>(".scene-controls__next", arrows);
+  const label = element(".scene-controls__label", arrows);
+  const reading = element(".reading-progress span");
 
   menuButton.hidden = false;
   menuButton.addEventListener("click", () => chapterMenu.showModal());
@@ -149,7 +170,7 @@ function startProduct() {
   }
   arrows.hidden = false;
 
-  let offsets = [];
+  let offsets: number[] = [];
   let active = -1;
   let scheduled = false;
 
@@ -175,7 +196,7 @@ function startProduct() {
       if (active !== -1) menuLinks[active].removeAttribute("aria-current");
       active = section;
       menuLinks[active].setAttribute("aria-current", "location");
-      label.textContent = scenes[active].dataset.label;
+      label.textContent = scenes[active].dataset.label ?? "";
       previous.hidden = active === 0;
       next.hidden = active === scenes.length - 1;
       if (!previous.hidden) previous.hash = scenes[active - 1].id;
@@ -188,15 +209,15 @@ function startProduct() {
   window.addEventListener("resize", measureScenes);
   if ("ResizeObserver" in window) new ResizeObserver(measureScenes).observe(main);
 
-  const purchase = document.querySelector("#purchase");
+  const purchase = element<HTMLDialogElement>("#purchase");
   for (const button of document.querySelectorAll("[data-buy]")) {
     button.addEventListener("click", () => {
       if (!purchase.open) purchase.showModal();
     });
   }
 
-  const film = document.querySelector("#product-film");
-  const playButton = document.querySelector(".film__play");
+  const film = element<HTMLVideoElement>("#product-film");
+  const playButton = element<HTMLButtonElement>(".film__play");
   playButton.hidden = false;
 
   playButton.addEventListener("click", async () => {

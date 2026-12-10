@@ -4,9 +4,9 @@
 - 내부 구조와 물리 음소거 스위치 이미지는 사용자 Figma에서 각각 해당 이미지 영역을 추출했다. [내부 구조](https://www.figma.com/design/LNCUlqXjDgSl1lFHRsSWG6?node-id=52-85) · [음소거 스위치](https://www.figma.com/design/LNCUlqXjDgSl1lFHRsSWG6?node-id=52-71)
 - 야간 음성 메모 사용 예시와 조용한 색감은 기존 웹 기획 보드를 참고했다. 중고 라즈베리파이의 재사용과 AI 비서 기능은 제품 브리프에 따라 구성한 구상이다. [웹 기획 보드](https://www.figma.com/design/LNCUlqXjDgSl1lFHRsSWG6?node-id=107-9)
 - 영상 첫 컷은 ImageGen으로 만든 라즈베리파이 보드 콘셉트 이미지다. 영상은 첫 컷과 Figma 이미지 두 장에 카메라 이동, 장면 전환, 한국어 자막, 연주 음원을 합성한 11.4초 MP4다.
-- 첫 화면의 빠른 타이포그래피 등장은 레퍼런스에서 동작 방식의 영감을 얻었다. 타이포그래피는 CSS 3D로 구현했다. [오츠카제약 /zeroz](https://otsuka-air.jp/)
+- 제품 첫 화면에는 탁상형 음성 비서의 사용 예시 세 가지를 실었다. 준비물 메모, 컵라면 타이머, 식비 계산에 쓴 문장은 개발 중인 제품에 건네는 요청의 예시다.
 
-사이트는 정적 HTML, CSS, JavaScript로 작성했다. 로컬에서 확인하려면 `python -m http.server --bind 127.0.0.1 --directory dist 4178`을 실행한다.
+사이트는 HTML, CSS, TypeScript로 작성했다. 이 폴더에서 `npm ci`와 `npm run build`를 차례로 실행하면 정적 사이트가 `dist/`에 생성된다. 로컬에서 확인하려면 `python -m http.server --bind 127.0.0.1 --directory dist 4178`을 실행한다.
 
 ## 브라우저 확인
 

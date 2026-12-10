@@ -1,30 +1,39 @@
 (() => {
-  const foreword = document.getElementById("foreword");
-  const stage = document.getElementById("journey-stage");
-  const board = document.getElementById("travel-board");
-  const image = board?.querySelector("img");
-  const patch = foreword?.querySelector(".clean-tray");
-  const origin = document.getElementById("board-origin");
-  const inspection = document.getElementById("board-inspect");
-  const socket = document.getElementById("board-socket");
-  if (!foreword || !stage || !image || !patch || !origin || !inspection || !socket || foreword.hidden) return;
+  function findBoardElements() {
+    const foreword = document.getElementById("foreword");
+    const stage = document.getElementById("journey-stage");
+    const board = document.getElementById("travel-board");
+    const image = board?.querySelector("img");
+    const patch = foreword?.querySelector<HTMLImageElement>(".clean-tray");
+    const origin = document.getElementById("board-origin");
+    const inspection = document.getElementById("board-inspect");
+    const socket = document.getElementById("board-socket");
+    if (!foreword || !stage || !board || !image || !patch || !origin || !inspection || !socket || foreword.hidden) return;
 
-  const trayIndex = Number(origin.closest("[data-beat-panel]").dataset.beatPanel);
-  const housingImage = socket.parentElement.querySelector("img");
+    const trayPanel = origin.closest<HTMLElement>("[data-beat-panel]");
+    if (!trayPanel) return;
+    const trayIndex = Number(trayPanel.dataset.beatPanel);
+    const housingImage = socket.parentElement?.querySelector("img");
+    return { foreword, stage, board, image, patch, origin, inspection, socket, trayIndex, housingImage };
+  }
+
+  const elements = findBoardElements();
+  if (!elements) return;
+  const { foreword, stage, board, image, patch, origin, inspection, socket, trayIndex, housingImage } = elements;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let geometry;
+  let geometry: ReturnType<typeof measure> = null;
   let frame = 0;
   let requested = false;
   let ready = false;
   let disposed = false;
 
-  const mix = (from, to, amount) => from + (to - from) * amount;
-  function ease(start, end, position) {
+  const mix = (from: number, to: number, amount: number) => from + (to - from) * amount;
+  function ease(start: number, end: number, position: number) {
     const t = Math.max(0, Math.min(1, (position - start) / (end - start)));
     return t * t * (3 - 2 * t);
   }
 
-  function property(element, name, value) {
+  function property(element: HTMLElement, name: string, value: number) {
     const formatted = value.toFixed(4);
     if (element.style.getPropertyValue(name) !== formatted) element.style.setProperty(name, formatted);
   }
@@ -33,7 +42,7 @@
     const bounds = stage.getBoundingClientRect();
     const width = board.offsetWidth;
     const height = board.offsetHeight;
-    function anchor(element) {
+    function anchor(element: HTMLElement) {
       const rect = element.getBoundingClientRect();
       return {
         x: rect.left + rect.width / 2 - bounds.left,
@@ -53,7 +62,7 @@
     requested = true;
     const small = matchMedia("(max-width: 700px)").matches || navigator.connection?.saveData;
     const file = small ? "salvaged-board-small.webp" : "salvaged-board.webp";
-    function load(target, filename) {
+    function load(target: HTMLImageElement, filename: string): Promise<boolean> {
       return new Promise(resolve => {
         target.onload = () => resolve(target.naturalWidth > 0);
         target.onerror = () => resolve(false);

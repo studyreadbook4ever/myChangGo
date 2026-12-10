@@ -95,28 +95,18 @@ main:focus { outline: none; }
   background: linear-gradient(90deg, var(--night) 0%, #171512df 13%, #17151244 38%, transparent 65%),
     linear-gradient(0deg, var(--night) 0%, transparent 30%);
 }
-.hero__inner { display: flex; align-items: center; padding-block: clamp(65px, 12vh, 140px); }
-.hero__content { position: relative; }
-.hero__tag { display: flex; gap: 11px; align-items: center; color: var(--amber); }
-.hero__tag span { border-left: 1px solid #ad886c; padding-left: 11px; color: var(--dim); font-weight: 540; letter-spacing: 0; }
-.hero h1 {
-  font-size: clamp(3.15rem, 8.1vw, 8rem); font-weight: 755; line-height: 1.03; letter-spacing: -.09em;
-  margin-top: 21px;
+.hero__inner { display: flex; align-items: center; padding-block: clamp(48px, 9svh, 110px); }
+.hero__content { width: min(45%, 560px); }
+.hero h1 { font-size: clamp(2.1rem, 4.7vw, 4.8rem); line-height: 1.14; letter-spacing: -.075em; font-weight: 680; }
+.hero__uses { margin-top: clamp(22px, 4svh, 42px); }
+.hero__uses > div {
+  display: grid; grid-template-columns: max(6.2em,24%) 1fr; align-items: baseline; gap: 6px;
+  padding-block: clamp(13px, 2.3svh, 24px); border-top: 1px solid #baa89050;
 }
-.hero__line { display: block; perspective: 650px; white-space: nowrap; }
-.hero__line--warm { color: var(--amber); }
-.hero__word { display: inline-block; transform-origin: 50% 85%; }
-.intro-ready .hero__word {
-  animation: type-depth calc(730ms * var(--opening-tempo, 1)) cubic-bezier(.19,.72,.24,1) both;
-  animation-delay: var(--delay);
-}
-@keyframes type-depth {
-  from { opacity: .22; transform: translate3d(.06em,.53em,-76px) rotateX(-42deg) rotateY(9deg); }
-  to { opacity: 1; transform: translate3d(0,0,0) rotateX(0) rotateY(0); }
-}
-.hero__summary { margin-top: 23px; color: var(--dim); font-size: clamp(1rem, 1.75vw, 1.34rem); line-height: 1.6; }
-.hero .actions { margin-top: 26px; }
-.mobile-break { display: none; }
+.hero__uses > div:last-child { border-bottom: 1px solid #baa89050; }
+.hero__uses dt { font-size: .9rem; font-weight: 560; color: var(--amber); }
+.hero__uses dd { font-size: clamp(1rem, 1.45vw, 1.32rem); line-height: 1.5; letter-spacing: -.035em; }
+.hero .actions { margin-top: clamp(21px, 3.8svh, 38px); }
 
 .manifesto { background: #ede6db; position: relative; isolation: isolate; overflow: clip; }
 .manifesto__inner { position: relative; padding-inline-end: clamp(0px, 7vw, 90px); }
@@ -297,10 +287,12 @@ dialog::backdrop { background: #110c09c7; }
     background: linear-gradient(180deg, var(--night) 0%, #17151220 31%, transparent 47%),
       linear-gradient(0deg, var(--night) 0%, transparent 22%);
   }
-  .hero__inner { align-items: flex-start; padding-block: clamp(33px, 7svh, 78px) 12px; }
-  .hero h1 { font-size: clamp(2.94rem, 10.8vw, 5.7rem); margin-top: 18px; line-height: 1.06; }
-  .hero__summary { margin-top: 14px; }
-  .hero .actions { margin-top: 17px; }
+  .hero__inner { align-items: flex-start; padding-block: clamp(26px, 5svh, 55px) 20px; }
+  .hero__content { width: 100%; }
+  .hero h1 { font-size: clamp(2rem, 8.3vw, 3.7rem); }
+  .hero__uses { margin-top: 20px; }
+  .hero__uses > div { grid-template-columns: 6rem 1fr; gap: 8px; padding-block: 12px; }
+  .hero .actions { margin-top: 19px; }
   .frame { padding-block: clamp(56px, 10svh, 110px); }
   .manifesto h2 { font-size: clamp(2.54rem, 8.8vw, 4.55rem); }
   .manifesto__inner { padding-inline-end: 0; }
@@ -313,11 +305,11 @@ dialog::backdrop { background: #110c09c7; }
   .scene-controls { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
   .scene-controls__label { display: none; }
 }
-@media (max-width: 365px) {
-  .hero h1 { font-size: clamp(2.35rem, 11.65vw, 2.8rem); }
-  .hero__tag { gap: 8px; }
-  .hero__tag span { padding-left: 8px; }
-  .mobile-break { display: initial; }
+@media (min-width: 781px) and (max-height: 510px) {
+  .hero__inner { padding-block: 20px; }
+  .hero__uses { margin-top: 16px; }
+  .hero__uses > div { padding-block: 9px; }
+  .hero .actions { margin-top: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }

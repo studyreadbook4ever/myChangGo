@@ -1,21 +1,27 @@
 (() => {
-  const root = document.documentElement;
-  const foreword = document.getElementById("foreword");
-  const header = document.getElementById("entry-header");
-  const stage = document.getElementById("journey-stage");
-  const runway = document.getElementById("journey-runway");
-  const experience = document.getElementById("experience");
-  const panels = Array.from(stage?.querySelectorAll("[data-beat-panel]") || []);
-  const prev = document.getElementById("journey-prev");
-  const next = document.getElementById("journey-next");
-  const detail = document.getElementById("tour-detail");
-  const buy = document.getElementById("buy-tour");
-  const enter = document.getElementById("enter-tour");
-  if (!foreword || !runway || !experience || panels.length < 2 || !prev || !next || !detail || !buy || !enter) return;
+  function findTourElements() {
+    const foreword = document.getElementById("foreword");
+    const header = document.getElementById("entry-header");
+    const stage = document.getElementById("journey-stage");
+    const runway = document.getElementById("journey-runway");
+    const experience = document.querySelector<HTMLDetailsElement>("#experience");
+    const panels = Array.from(stage?.querySelectorAll<HTMLElement>("[data-beat-panel]") || []);
+    const prev = document.querySelector<HTMLButtonElement>("#journey-prev");
+    const next = document.querySelector<HTMLButtonElement>("#journey-next");
+    const detail = document.querySelector<HTMLButtonElement>("#tour-detail");
+    const buy = document.querySelector<HTMLButtonElement>("#buy-tour");
+    const enter = document.querySelector<HTMLButtonElement>("#enter-tour");
+    if (!stage || !foreword || !runway || !experience || panels.length < 2 || !prev || !next || !detail || !buy || !enter) return;
+    return { foreword, header, stage, runway, experience, panels, prev, next, detail, buy, enter };
+  }
 
+  const elements = findTourElements();
+  if (!elements) return;
+  const { foreword, header, stage, runway, experience, panels, prev, next, detail, buy, enter } = elements;
+  const root = document.documentElement;
   const last = panels.length - 1;
-  const boardPanel = document.getElementById("board-inspect")?.closest("[data-beat-panel]");
-  const boardIndex = panels.indexOf(boardPanel);
+  const boardPanel = document.getElementById("board-inspect")?.closest<HTMLElement>("[data-beat-panel]");
+  const boardIndex = boardPanel ? panels.indexOf(boardPanel) : -1;
   const detailText = detail.querySelector("[data-detail-text]") || detail;
   const quiet = matchMedia("(prefers-reduced-motion: reduce)");
   const sessionKey = "jangwang.cinematic-tour.v10";
@@ -29,9 +35,9 @@
   let position = 0;
   let frame = 0;
   let entered = false;
-  let destination = null;
+  let destination: HTMLElement | null = null;
 
-  const clamp = (x, low = 0, high = 1) => Math.min(high, Math.max(low, x));
+  const clamp = (x: number, low = 0, high = 1) => Math.min(high, Math.max(low, x));
   function extendRunway() {
     // Address-bar changes can make the layout viewport taller than 100svh.
     const correction = Math.max(0, viewportHeight - stageHeight);
@@ -54,7 +60,7 @@
     schedule();
   }
 
-  function select(index) {
+  function select(index: number) {
     if (active === index) return;
     active = index;
     foreword.dataset.beat = String(index);
@@ -74,7 +80,7 @@
     next.disabled = atEnd;
     if (atEnd && focus === next) buy.focus({ preventScroll: true });
     if (index === 0 && focus === prev) next.focus({ preventScroll: true });
-    window.dispatchEvent(new CustomEvent("journey-beat", { detail: { index } }));
+    window.dispatchEvent(new CustomEvent<{ index: number }>("journey-beat", { detail: { index } }));
   }
 
   function render() {
@@ -107,7 +113,7 @@
     if (!entered && !frame) frame = requestAnimationFrame(render);
   }
 
-  function allowInput(limit) {
+  function allowInput(limit: number) {
     if (entered) return;
     gestureLimit = limit;
     // A new gesture beginning at the physical end needs room before the next scroll event.
@@ -117,7 +123,7 @@
     }
   }
 
-  function step(direction) {
+  function step(direction: -1 | 1) {
     if (entered || active < 0) return;
     allowInput(last);
     const goal = clamp(active + direction, 0, last);
@@ -137,7 +143,7 @@
     catch { return null; }
   }
 
-  function focusProduct(target) {
+  function focusProduct(target: HTMLElement | null) {
     const top = document.getElementById("top");
     if (!target || target === top || target.id === "main" || target === experience) {
       document.getElementById("main")?.focus({ preventScroll: true });
@@ -149,7 +155,7 @@
     target.scrollIntoView({ block: "start", behavior: "instant" });
   }
 
-  function protect(target) {
+  function protect(target: HTMLElement | null) {
     if (entered || !target) return false;
     const downstream = experience.contains(target);
     if (!downstream && (!foreword.contains(target) || target === foreword)) return false;
@@ -162,14 +168,14 @@
     return true;
   }
 
-  function remember(value) {
+  function remember(value: boolean) {
     try {
       if (value) sessionStorage.setItem(sessionKey, "yes");
       else sessionStorage.removeItem(sessionKey);
     } catch { /* The tour also works when storage is disabled. */ }
   }
 
-  function openExperience(mode) {
+  function openExperience(mode: "buy" | "enter" | "restore") {
     if (entered || (mode !== "restore" && active !== last)) return;
     entered = true;
     if (frame) cancelAnimationFrame(frame);
@@ -192,13 +198,15 @@
     }
     remember(true);
     const top = document.getElementById("top");
+    if (!top) return;
     const target = mode === "buy" ? top : destination || top;
     history.pushState(history.state, "", "#" + encodeURIComponent(target.id));
     focusProduct(target);
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     if (mode === "buy") {
       // Leave focus on an actual, visible product control when its dialog closes.
-      const productBuy = top.querySelector("[data-buy]");
+      const productBuy = top.querySelector<HTMLButtonElement>("[data-buy]");
+      if (!productBuy) return;
       productBuy.focus({ preventScroll: true });
       productBuy.click();
     }
@@ -215,7 +223,7 @@
   foreword.after(experience);
   experience.hidden = true;
   experience.open = false;
-  const summary = experience.querySelector(":scope > summary");
+  const summary = experience.querySelector<HTMLElement>(":scope > summary");
   if (summary) summary.hidden = true;
   experience.addEventListener("toggle", () => {
     // Browsers may expand a closed details in response to an address-bar fragment.
@@ -228,7 +236,7 @@
   enter.addEventListener("click", event => { event.preventDefault(); openExperience("enter"); });
   document.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    const link = event.target.closest("a[href]");
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
     if (!link || (link.target && link.target !== "_self")) return;
     if (entered && link.hasAttribute("data-reread")) {
       event.preventDefault();
@@ -252,7 +260,7 @@
   window.addEventListener("keydown", event => {
     if (entered || event.defaultPrevented || document.querySelector("dialog[open]")) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (event.target.isContentEditable || event.target.closest?.("input,textarea,select")) return;
+    if (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest("input,textarea,select"))) return;
     if (event.key === "PageDown" || event.key === "PageUp") {
       event.preventDefault();
       step(event.key === "PageDown" ? 1 : -1);

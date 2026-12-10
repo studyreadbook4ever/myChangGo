@@ -1,0 +1,12 @@
+{
+  "name": "jangwang",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/prepare-dist.mjs && tsc"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
