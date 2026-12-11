@@ -110,7 +110,7 @@
   mix-blend-mode: multiply;
 }
 .end-copy h2 {
-  font-size: min(12cqi, 5rem);
+  font-size: min(10.5cqi, 4.5rem);
 }
 .end-actions {
   margin-top: clamp(24px, 3.2vw, 45px);
