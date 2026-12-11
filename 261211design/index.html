@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141510">
+  <meta name="description" content="서랍 속 라즈베리 파이에서 책상 위 음성 비서로. 잔광의 서문을 따라가고, 제품을 직접 돌려보세요.">
+  <meta property="og:title" content="잔광 · Afterglow">
+  <meta property="og:description" content="쓰던 보드의 다음 쓰임. 구형 라즈베리 파이로 설계한 탁상형 음성 비서.">
+  <meta property="og:image" content="https://studyreadbook4ever.github.io/myChangGo/261211design/assets/jangwang-hero.webp">
+  <title>잔광 · Afterglow</title>
+  <link rel="icon" href="./assets/mark.png" type="image/png">
+  <script>document.documentElement.classList.add("has-script","loading");</script>
+  <style>
+    #loading{display:none}
+    html.loading{overflow:hidden}
+    html.loading #loading{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#141510;color:#f4f0e5;font-family:sans-serif}
+  </style>
+  <link rel="stylesheet" href="./css/exhibition.css">
+  <link rel="stylesheet" href="./css/product.css">
+  <script type="module" src="./js/object-stage.js"></script>
+  <script type="module" src="./js/exhibition.js" onerror="document.documentElement.classList.remove('loading','has-script')"></script>
+</head>
+<body>
+  <div id="loading" role="status">
+    <div class="load-mark"><span class="lamp-mark" aria-hidden="true"></span><b>잔광</b><span class="load-line"><i id="load-bar"></i></span><span>전시 준비 중 <span id="load-percent">0%</span></span></div>
+  </div>
+  <main>
+    <section id="prologue" data-index="0" aria-label="잔광의 시작">
+      <div id="stage-window">
+      <div class="tour-head">
+        <span class="brand"><i class="lamp-mark" aria-hidden="true"></i><strong>잔광</strong><em lang="en">Afterglow</em></span>
+        <span class="sequence-no" aria-label="장면 순서"><b id="cut-number">01</b> / 05</span>
+      </div>
+      <div class="cuts">
+        <article class="scene current" id="opening">
+          <img class="still" src="./assets/collection.webp" srcset="./assets/collection-small.webp 700w, ./assets/collection.webp 1400w" sizes="(max-aspect-ratio: 3/4) 175svh, 100vw" width="1400" height="788" alt="책상에서 걷어 둔 케이블과 라즈베리 파이가 바구니 안에 놓여 있다.">
+          <div class="words"><h1>놀고있는 전자제품,<br><span class="accent">아깝습니다</span></h1></div>
+        </article>
+        <article class="scene measure">
+          <img class="still" src="./assets/discarded.webp" srcset="./assets/discarded-small.webp 760w, ./assets/discarded.webp 1600w" sizes="(max-width: 640px) 100vw, 92vw" width="1600" height="900" alt="처리를 기다리는 폐전자제품이 쌓여 있는 창고를 표현한 장면.">
+          <div class="words"><h2>6,200만 톤.</h2><p class="source-note"><a class="source-link" href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx" target="_blank" rel="noopener">출처 · 세계 전자폐기물 모니터 2024 (2022년 발생량)</a></p></div>
+        </article>
+        <article class="scene cut-board">
+          <img class="still" src="./assets/salvaged-board.webp" srcset="./assets/salvaged-board-small.webp 460w, ./assets/salvaged-board.webp 850w" sizes="(max-width: 640px) 100vw, 92vw" width="850" height="537" alt="칩과 USB 단자가 그대로 남은 초록색 기판.">
+          <div class="words"><h2>칩도, 단자도<br>그대로 씁니다.</h2></div>
+        </article>
+        <article class="scene cut-shell">
+          <img class="still" src="./assets/jangwang-inside.webp" srcset="./assets/jangwang-inside-small.webp 640w, ./assets/jangwang-inside.webp 1004w" sizes="(max-width: 640px) 100vw, 92vw" width="1004" height="748" alt="둥근 덮개를 열자 하부 트레이 위의 라즈베리 파이가 드러난다.">
+          <div class="words"><h2>목소리를<br>담을 만큼만.</h2></div>
+        </article>
+        <article class="scene last-cut">
+          <img class="still" src="./assets/jangwang-hero.webp" srcset="./assets/jangwang-hero-small.webp 780w, ./assets/jangwang-hero.webp 1448w" sizes="(max-width: 640px) 100vw, 92vw" width="1448" height="1086" alt="스탠드가 켜진 책상 위, 둥근 음성 비서 잔광이 놓여 있다.">
+          <div class="words"><h2>잔광</h2></div>
+        </article>
+      </div>
+      <div class="tour-controls">
+        <div class="transport"><button id="prev" type="button" hidden>이전 장면</button><span id="gesture-note">스크롤하거나 화면을 누르세요</span></div>
+        <button id="next" type="button">다음 장면</button>
+        <span class="story-progress" aria-hidden="true"><i id="story-line"></i></span>
+      </div>
+      </div>
+    </section>
+
+    <div id="product" tabindex="-1">
+      <header class="detail-head content-width">
+        <span class="brand"><i class="lamp-mark" aria-hidden="true"></i><strong>잔광</strong><em lang="en">Afterglow</em></span>
+        <button id="replay" class="plain js-only" type="button">서문 다시 보기</button>
+      </header>
+      <section class="object-room" aria-labelledby="product-title">
+        <div class="object-grid content-width">
+          <div class="object-copy">
+            <h2 id="product-title">잔광에 건네는 말</h2>
+            <ul class="object-uses">
+              <li><h3>선반 <span class="accent">치수를</span> 잴 때</h3><p>“책장 안쪽 폭 72센티, 메모해 줘.”</p></li>
+              <li><h3>낯선 <span class="accent">낱말을</span> 만나면</h3><p>“‘윤슬’이 무슨 뜻이야?”</p></li>
+              <li><h3>나갈 <span class="accent">시간을</span> 정할 때</h3><p>“세 시 약속인데 35분 걸려. 몇 시에 나갈까?”</p></li>
+              <li><h3><span class="accent">장을</span> 보다가</h3><p>“500그램에 6천 원이면 100그램에 얼마야?”</p></li>
+              <li><h3><span class="accent">여행을</span> 준비하며</h3><p>“‘창가 자리 있나요?’를 영어로 어떻게 말해?”</p></li>
+            </ul>
+          </div>
+          <figure class="product-view">
+            <div class="model-frame" id="model-frame">
+              <img id="model-fallback" src="./assets/jangwang-exploded.webp" width="561" height="389" alt="폼 덮개, 메시 덮개, 기판, 하부 트레이가 분리된 잔광">
+              <div id="object-stage"></div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="uses" id="uses" aria-labelledby="uses-title">
+        <div class="object-grid content-width">
+          <div class="object-copy">
+            <h2 id="uses-title">이런 일에도.</h2>
+            <ul class="object-uses">
+              <li><h3>잠들기 전 <span class="accent">메모</span></h3><p>“내일 충전기 챙기기, 메모해 줘.”</p></li>
+              <li><h3><span class="accent">컵라면을</span> 기다릴 때</h3><p>“3분만 재 줘.”</p></li>
+              <li><h3><span class="accent">식비를</span> 나눌 때</h3><p>“만 팔천 원을 셋이 나누면 얼마야?”</p></li>
+              <li><h3><span class="accent">레시피를</span> 읽다가</h3><p>“반 리터는 몇 밀리리터야?”</p></li>
+              <li><h3><span class="accent">조용히</span> 있고 싶은 밤</h3><p>스위치를 왼쪽으로 밉니다. 주황 눈금이 보이면 마이크가 꺼진 상태입니다.</p></li>
+            </ul>
+          </div>
+          <figure class="product-view">
+            <div class="model-frame assembled-frame">
+              <div id="assembled-stage"></div>
+              <img id="assembled-fallback" src="./assets/jangwang-assembled.webp" width="405" height="332" alt="차콜색 덮개와 밝은 하부 케이스를 조립한 잔광">
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="endcap" aria-labelledby="end-title">
+        <div class="end-grid content-width">
+          <div class="end-visual"><img src="./assets/figma-three-views.webp" width="576" height="174" alt="잔광의 정면, 측면, 후면 설계 렌더. 앞에는 스위치, 뒤에는 USB-C 포트가 있다."></div>
+          <div class="end-copy">
+            <h2 id="end-title">버려지는 <span class="accent">전자제품</span><br>속에 AI를 담습니다.</h2>
+            <div class="end-actions">
+              <button class="buy js-only" id="buy" type="button" aria-haspopup="dialog">구매하기</button>
+              <noscript><details><summary>구매하기</summary><p>구매 흐름을 보여주는 목업입니다. 실제 주문과 결제는 진행되지 않습니다.</p></details></noscript>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer class="foot content-width"><span lang="en">Afterglow</span></footer>
+    </div>
+  </main>
+  <dialog id="purchase" aria-labelledby="purchase-title">
+    <div class="dialog-head"><h2 id="purchase-title">잔광 구매하기</h2><form method="dialog"><button class="close" autofocus>닫기</button></form></div>
+    <img src="./assets/jangwang-hero-small.webp" width="780" height="585" alt="책상 위의 잔광">
+    <p>구매 흐름을 보여주는 목업입니다. 실제 주문과 결제는 진행되지 않습니다.</p>
+  </dialog>
+</body>
+</html>
